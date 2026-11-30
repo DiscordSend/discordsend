@@ -13,10 +13,17 @@ TOKEN = os.environ["DISCORD_TOKEN"]
 # Random wait between sends: 60 to 75 minutes
 MIN_SECONDS = 60 * 60
 MAX_SECONDS = 75 * 60
+MAX_CHARS = 2000
 
 
 def next_interval_seconds() -> float:
     return random.uniform(MIN_SECONDS, MAX_SECONDS)
+
+
+def chunk_text(text: str, limit: int = MAX_CHARS) -> list[str]:
+    if not text:
+        return []
+    return [text[i : i + limit] for i in range(0, len(text), limit)]
 
 
 client = discord.Client()
@@ -30,12 +37,18 @@ async def forward_message():
 
         msg = await source.fetch_message(MESSAGE_ID)
         text = msg.content + "".join(f"\n{a.url}" for a in msg.attachments)
-        await target.send(text)
-        print("Forwarded message.")
+        chunks = chunk_text(text)
+
+        if not chunks:
+            print("Source message has no text or attachments to send.")
+        else:
+            for chunk in chunks:
+                await target.send(chunk)
+            print(f"Forwarded message in {len(chunks)} part(s).")
     except discord.NotFound:
         print("Channel or message not found - check IDs.")
-    except discord.Forbidden:
-        print("Missing permissions - check channel permissions.")
+    except discord.Forbidden as e:
+        print(f"Missing permissions ({e.code}): {e.text}")
     except Exception as e:
         print(f"Error: {e}")
     finally:
