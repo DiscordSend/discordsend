@@ -4,15 +4,15 @@ import random
 import discord
 from discord.ext import tasks
 
-SOURCE_CHANNEL_ID = 1256434091692396547  # channel where the message is
-MESSAGE_ID = 1577048566667673872         # the message to forward
-TARGET_ID = 1428282926340112384          # channel to send it to
+SOURCE_CHANNEL_ID = 1256434091692396547
+MESSAGE_ID = 1577048566667673872
+TARGET_ID = 1428282926340112384
 
 TOKEN = os.environ["DISCORD_TOKEN"]
 
-# Keep above 1 hour so it doesn't collide with the target channel's 1-hour cooldown
-MIN_SECONDS = 61 * 60
-MAX_SECONDS = 75 * 60
+# TEST VALUES - change back to 61 * 60 and 75 * 60 afterward
+MIN_SECONDS = 10
+MAX_SECONDS = 15
 MAX_CHARS = 2000
 
 
@@ -53,7 +53,7 @@ async def forward_message():
     except discord.NotFound:
         print("Channel or message not found - check IDs.")
     except discord.Forbidden as e:
-        print(f"Missing permissions ({e.code}): {e.text}")
+        print(f"Forbidden {e.code} on {e.response.method} {e.response.url}: {e.text}")
     except discord.HTTPException as e:
         print(f"HTTP error ({e.status} / {e.code}): {e.text}")
     except Exception as e:
