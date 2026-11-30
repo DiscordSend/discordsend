@@ -10,9 +10,10 @@ TARGET_ID = 1428282926340112384
 
 TOKEN = os.environ["DISCORD_TOKEN"]
 
-# TEST VALUES - change back to 61 * 60 and 75 * 60 afterward
-MIN_SECONDS = 10
-MAX_SECONDS = 15
+TEST_ONCE = True  # set to False after testing to run normally
+
+MIN_SECONDS = 61 * 60
+MAX_SECONDS = 75 * 60
 MAX_CHARS = 2000
 
 
@@ -37,7 +38,7 @@ async def forward_message():
 
         msg = await source.fetch_message(MESSAGE_ID)
 
-        can_forward = getattr(msg, "is_forwardable", lambda: True)()
+        can_forward = False  # TEST: skip forward, use plain send
         if can_forward:
             await msg.forward(target)
             print("Forwarded message.")
@@ -53,13 +54,17 @@ async def forward_message():
     except discord.NotFound:
         print("Channel or message not found - check IDs.")
     except discord.Forbidden as e:
-        print(f"Forbidden {e.code} on {e.response.method} {e.response.url}: {e.text}")
+        print(f"Forbidden {e.code}: {e.text}")
     except discord.HTTPException as e:
         print(f"HTTP error ({e.status} / {e.code}): {e.text}")
     except Exception as e:
         print(f"Error: {type(e).__name__}: {e}")
     finally:
-        forward_message.change_interval(seconds=next_interval_seconds())
+        if TEST_ONCE:
+            print("Test finished, shutting down.")
+            await client.close()
+        else:
+            forward_message.change_interval(seconds=next_interval_seconds())
 
 
 @client.event
