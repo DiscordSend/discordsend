@@ -38,7 +38,7 @@ async def forward_message():
 
         msg = await source.fetch_message(MESSAGE_ID)
 
-        can_forward = False  # TEST: skip forward, use plain send
+        can_forward = getattr(msg, "is_forwardable", lambda: True)()
         if can_forward:
             await msg.forward(target)
             print("Forwarded message.")
@@ -54,7 +54,9 @@ async def forward_message():
     except discord.NotFound:
         print("Channel or message not found - check IDs.")
     except discord.Forbidden as e:
-        print(f"Forbidden {e.code}: {e.text}")
+        method = getattr(getattr(e.response, "request_info", None), "method", "REQUEST")
+        url = getattr(e.response, "url", "")
+        print(f"Forbidden {e.code} on {method} {url}: {e.text}")
     except discord.HTTPException as e:
         print(f"HTTP error ({e.status} / {e.code}): {e.text}")
     except Exception as e:
