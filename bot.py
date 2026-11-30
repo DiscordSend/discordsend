@@ -4,7 +4,7 @@ import random
 import discord
 from discord.ext import tasks
 
-SOURCE_CHANNEL_ID = 1477896662516236298  # channel where the message is
+SOURCE_CHANNEL_ID = 1256434091692396547  # channel where the message is
 MESSAGE_ID = 1574463827351838722         # the message to forward
 TARGET_ID = 1428282926340112384          # channel to send it to
 
