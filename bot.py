@@ -6,11 +6,9 @@ from discord.ext import tasks
 
 SOURCE_CHANNEL_ID = 1256434091692396547
 MESSAGE_ID = 1577048566667673872
-TARGET_ID = 1256437231460286526
+TARGET_ID = 1428282926340112384
 
 TOKEN = os.environ["DISCORD_TOKEN"]
-
-TEST_ONCE = True  # set to False after testing to run normally
 
 MIN_SECONDS = 61 * 60
 MAX_SECONDS = 75 * 60
@@ -62,11 +60,7 @@ async def forward_message():
     except Exception as e:
         print(f"Error: {type(e).__name__}: {e}")
     finally:
-        if TEST_ONCE:
-            print("Test finished, shutting down.")
-            await client.close()
-        else:
-            forward_message.change_interval(seconds=next_interval_seconds())
+        forward_message.change_interval(seconds=next_interval_seconds())
 
 
 @client.event
