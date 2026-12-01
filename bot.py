@@ -20,8 +20,8 @@ JOBS = [
     },
     {
         "name": "job2",
-        "source_channel_id": 1428282591798100038,  # <- source channel ID
-        "message_id": 1577392248893472821,         # <- message ID
+        "source_channel_id": 1256434091692396547,  # <- source channel ID
+        "message_id": 1577398962372083713,         # <- message ID
         "target_id": 1428282591798100038,          # <- different target channel ID
         "min_seconds": 61 * 60,
         "max_seconds": 75 * 60,
