@@ -13,7 +13,7 @@ JOBS = [
     {
         "name": "job1",
         "source_channel_id": 1256434091692396547,
-        "message_id": 1577098963000238081,
+        "message_id": 1577048566667673872,
         "target_id": 1428282926340112384,
         "min_seconds": 61 * 60,
         "max_seconds": 75 * 60,
